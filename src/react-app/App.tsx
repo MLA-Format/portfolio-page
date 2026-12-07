@@ -217,7 +217,11 @@ function Neofetch() {
         )}
         {/* The user line is a title, not a term: a <dt> with no <dd> breaks the list for screen readers. */}
         <div>
-          <p className="mb-1 font-bold text-iris underline underline-offset-4">{PROMPT_USER}</p>
+          <p className="font-bold text-iris">{PROMPT_USER}</p>
+          {/* neofetch's own separator line. An underline would make the text look like a link. */}
+          <p aria-hidden className="mb-1 text-subtle">
+            {'-'.repeat(PROMPT_USER.length)}
+          </p>
           <dl>
             {(['Name', 'Role', 'Location'] as const).map((label) => (
               <div key={label}>
@@ -445,7 +449,7 @@ export default function App() {
     // header / main / footer are landmarks screen readers can jump between; each keeps the page's gap-5 rhythm.
     <div className="flex min-h-screen flex-col gap-5 px-4 py-4 sm:px-8 sm:py-6">
       <header className="flex flex-col gap-5">
-        <h1 className="font-bold">Portfolio 1.0.3</h1>
+        <h1 className="font-bold">Portfolio 1.1.0</h1>
 
         <section>
           <p>
