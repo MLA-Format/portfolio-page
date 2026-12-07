@@ -25,14 +25,14 @@
   --color-overlay: #f2e9e1;
   --color-highlight: #dfdad9;
   --color-muted: #9893a5;
-  --color-subtle: #797593;
+  --color-subtle: #424153;
   --color-fg: #575279;
-  --color-love: #b4637a;
-  --color-gold: #ea9d34;
-  --color-rose: #d7827e;
+  --color-love: #6E3544;
+  --color-gold: #6A420C;
+  --color-rose: #8C2E2B;
   --color-pine: #286983;
-  --color-foam: #56949f;
-  --color-iris: #907aa9;
+  --color-foam: #2D4F53;
+  --color-iris: #59496F;
 
   --animate-blink: blink 1s steps(1) infinite;
 
