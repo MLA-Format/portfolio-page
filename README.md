@@ -1,90 +1,136 @@
-# React + Vite + Hono + Cloudflare Workers
+# portfolio-page
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/vite-react-template)
+My personal portfolio website, designed to look like a terminal session. Each section is shown as the output of a command, such as `tree` for skills, `git log` for experience, and `curl` for my resume.
 
-This template provides a minimal setup for building a React application with TypeScript and Vite, designed to run on Cloudflare Workers. It features hot module replacement, ESLint integration, and the flexibility of Workers deployments.
+## Features
 
-![React + TypeScript + Vite + Cloudflare Workers](https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/fc7b4b62-442b-4769-641b-ad4422d74300/public)
+- Terminal-style interface that works on desktop and mobile
+- Skills, projects, experience, education, and contacts loaded from a backend API
+- Resume available at a short URL, `/resume.pdf`
+- Screen reader support
+- Custom 404 page
 
-<!-- dash-content-start -->
+## Tech Stack
 
-🚀 Supercharge your web development with this powerful stack:
-
-- [**React**](https://react.dev/) - A modern UI library for building interactive interfaces
-- [**Vite**](https://vite.dev/) - Lightning-fast build tooling and development server
-- [**Hono**](https://hono.dev/) - Ultralight, modern backend framework
-- [**Cloudflare Workers**](https://developers.cloudflare.com/workers/) - Edge computing platform for global deployment
-
-### ✨ Key Features
-
-- 🔥 Hot Module Replacement (HMR) for rapid development
-- 📦 TypeScript support out of the box
-- 🛠️ ESLint configuration included
-- ⚡ Zero-config deployment to Cloudflare's global network
-- 🎯 API routes with Hono's elegant routing
-- 🔄 Full-stack development setup
-- 🔎 Built-in Observability to monitor your Worker
-
-Get started in minutes with local development or deploy directly via the Cloudflare dashboard. Perfect for building modern, performant web applications at the edge.
-
-<!-- dash-content-end -->
+- **Frontend:** [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/), [Vite](https://vite.dev/)
+- **Server:** [Hono](https://hono.dev/) on [Cloudflare Workers](https://developers.cloudflare.com/workers/)
+- **Storage:** [Cloudflare R2](https://developers.cloudflare.com/r2/)
 
 ## Getting Started
 
-To start a new project with this template, run:
+### Prerequisites
+
+- Node.js 22.12 or later
+- [Docker](https://docs.docker.com/get-started/get-docker/) and [uv](https://docs.astral.sh/uv/getting-started/installation/) (only needed to run the backend locally)
+- A Cloudflare account (only needed to deploy)
+
+### Installation
 
 ```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/vite-react-template
+git clone https://github.com/MLA-Format/portfolio-page.git
+cd portfolio-page
+npm ci
 ```
 
-A live deployment of this template is available at:
-[https://react-vite-template.templates.workers.dev](https://react-vite-template.templates.workers.dev)
-
-## Development
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server with:
+### Running Locally
 
 ```bash
 npm run dev
 ```
 
-Your application will be available at [http://localhost:5173](http://localhost:5173).
+The site will be available at [http://localhost:5173](http://localhost:5173). Sections that need the backend or stored files will show an error until those are set up.
 
-## Production
+#### Backend
 
-Build your project for production:
+The data comes from `portfolio-worker`, a separate project. To use it with this site, run its database in Docker and its API directly on your machine. In the `portfolio-worker` project:
 
 ```bash
+docker compose up -d postgres
+npm ci
+export CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE="postgresql://postgres:postgres@localhost:5433/portfolio_dev"
+npm run dev
+```
+
+In PowerShell, use `$env:NAME = "value"` instead of `export`.
+
+Wrangler connects the site to the API automatically. The database starts out empty, so the sections will show an error until its tables are created. The `portfolio-worker` README lists the tables.
+
+`docker compose up --build` runs the API in Docker as well, at `http://localhost:8787`. This is useful for working on the API by itself, but the site cannot connect to it there.
+
+#### Files
+
+The local storage bucket starts out empty. Add files to it with Wrangler:
+
+```bash
+npx wrangler r2 object put portfolio-bucket/resume.pdf --file=resume.pdf --content-type=application/pdf --local
+```
+
+The site uses `resume.pdf`, `headshot.png`, `favicon.svg`, and any icons named in the backend data.
+
+## Configuration
+
+The name, role, location, and about text are set in [src/react-app/profile.ts](src/react-app/profile.ts). Colors and fonts are set in [src/react-app/index.css](src/react-app/index.css).
+
+The Worker uses two bindings, which are defined in [wrangler.json](wrangler.json):
+
+| Binding | Resource | Purpose |
+| --- | --- | --- |
+| `worker` | `portfolio-worker` | Backend API |
+| `bucket` | `portfolio-bucket` | R2 bucket for the resume, headshot, favicon, and icons |
+
+## Routes
+
+| Path | Description |
+| --- | --- |
+| `/` | Portfolio page |
+| `/api/*` | Forwards requests to the backend (`/api/skills` becomes `/skills`) |
+| `/docs` | Interactive API docs from the backend |
+| `/media/*` | Files from the R2 bucket |
+| `/resume.pdf` | Resume |
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Check types and build for production |
+| `npm run preview` | Build and preview the production version locally |
+| `npm run lint` | Run ESLint |
+| `npm run check` | Build and test the deployment without publishing |
+| `npm run deploy` | Deploy the last build to Cloudflare |
+| `npm run cf-typegen` | Regenerate types after changing `wrangler.json` |
+
+## Project Structure
+
+```
+├── src/
+│   ├── react-app/        # Frontend
+│   │   ├── App.tsx       # Page sections and components
+│   │   ├── api.ts        # API requests and types
+│   │   ├── profile.ts    # Name, role, location, and about text
+│   │   └── index.css     # Theme and fonts
+│   └── worker/
+│       └── index.ts      # Server routes
+├── index.html
+├── 404.html
+├── vite.config.ts
+└── wrangler.json         # Cloudflare configuration
+```
+
+## Deployment
+
+The `portfolio-worker` backend and `portfolio-bucket` bucket must already exist in your Cloudflare account.
+
+```bash
+npx wrangler login
 npm run build
+npm run deploy
 ```
 
-Preview your build locally:
+To upload files to the live bucket, use the command from [Files](#files) with `--remote` instead of `--local`.
 
-```bash
-npm run preview
-```
+## Acknowledgments
 
-Deploy your project to Cloudflare Workers:
-
-```bash
-npm run build && npm run deploy
-```
-
-Monitor your workers:
-
-```bash
-npx wrangler tail
-```
-
-## Additional Resources
-
-- [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
-- [Vite Documentation](https://vitejs.dev/guide/)
-- [React Documentation](https://reactjs.org/)
-- [Hono Documentation](https://hono.dev/)
+- [Cloudflare's Vite React template](https://github.com/cloudflare/templates/tree/main/vite-react-template)
+- [JetBrains Mono](https://www.jetbrains.com/lp/mono/) font
+- [Rosé Pine Dawn](https://rosepinetheme.com/palette) color palette
