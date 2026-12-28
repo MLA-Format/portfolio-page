@@ -2,7 +2,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "portfolio-page",
 	"main": "./src/worker/index.ts",
-	"compatibility_date": "2025-10-08",
+	"compatibility_date": "2026-03-24",
 	"compatibility_flags": ["nodejs_compat"],
 	"observability": {
 		"enabled": true
@@ -11,7 +11,10 @@
 	"assets": {
 		"directory": "./dist/client",
 		"not_found_handling": "404-page",
-		"run_worker_first": ["/api/*", "/media/*", "/docs", "/openapi.json", "/resume.pdf"]
+		"run_worker_first": ["/api/*", "/media/*", "/docs", "/openapi.json", "/resume.pdf", "/og-image.png"]
+	},
+	"browser": {
+		"binding": "browser"
 	},
 	"services": [
 		{
@@ -26,6 +29,9 @@
 		}
 	],
 	"previews": {
+		"browser": {
+			"binding": "browser"
+		},
 		"services": [
 			{
 				"binding": "worker",
