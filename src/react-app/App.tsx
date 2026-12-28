@@ -449,7 +449,7 @@ export default function App() {
     // header / main / footer are landmarks screen readers can jump between; each keeps the page's gap-5 rhythm.
     <div className="flex min-h-screen flex-col gap-5 px-4 py-4 sm:px-8 sm:py-6">
       <header className="flex flex-col gap-5">
-        <h1 className="font-bold">Portfolio 1.1.0</h1>
+        <h1 className="font-bold">Mason Alcock - Portfolio 1.1.1</h1>
 
         <section>
           <p>

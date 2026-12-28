@@ -1,6 +1,6 @@
 // Hardcoded information.
 export const PROFILE = {
-  name: 'Mason',
+  name: 'Mason Alcock',
   role: 'Data Entry Specialist',
   location: 'Florida',
   about: `Hey there, I am Mason! I originally wanted to go into the culinary arts, but I found a love for coding in a game development class in high school.
