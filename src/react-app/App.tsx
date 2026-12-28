@@ -1,8 +1,7 @@
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import { api, download, r2Url, type Contact, type Education, type Experience, type Project, type ProjectContact, type Skill } from './api'
-import { PROFILE } from './profile'
+import { PROFILE, PROMPT_USER } from './profile'
 
-const PROMPT_USER = 'user@mlacae'
 const CELL = 'pr-[2ch] align-top'
 
 // ---------- helpers ----------

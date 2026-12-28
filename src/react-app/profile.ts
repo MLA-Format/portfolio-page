@@ -1,8 +1,12 @@
 // Hardcoded information.
+export const PROMPT_USER = 'user@mlacae'
+
 export const PROFILE = {
   name: 'Mason Alcock',
   role: 'Data Entry Specialist',
   location: 'Florida',
+  skills: ['Python', 'SQL', 'React'], // Only shown on the link preview image.
+  site: 'mlacae.com', // Only shown on the link preview image.
   about: `Hey there, I am Mason! I originally wanted to go into the culinary arts, but I found a love for coding in a game development class in high school.
 
 I am currently a Data Entry Specialist with 4 years of experience and a strong passion for automating and improving systems through code where possible. As a data entry specialist, I taught myself Python, SQL, and HTML to build tools to automate data workflows. One of my proudest accomplishments is writing a program to automate product information retrieval and updates.
