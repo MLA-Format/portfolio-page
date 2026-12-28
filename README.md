@@ -71,7 +71,7 @@ The site uses `resume.pdf`, `headshot.png`, `favicon.svg`, and any icons named i
 
 ## Configuration
 
-The name, role, location, and about text are set in [src/react-app/profile.ts](src/react-app/profile.ts), along with the skills and site address shown on the link preview image. The link preview's title and description are set in [index.html](index.html). Colors and fonts are set in [src/react-app/index.css](src/react-app/index.css).
+The name, role, location, and about text are set in [src/react-app/profile.ts](src/react-app/profile.ts), along with the site address shown on the link preview image. The link preview's title and description are set in [index.html](index.html). Colors and fonts are set in [src/react-app/index.css](src/react-app/index.css).
 
 The Worker uses three bindings, which are defined in [wrangler.json](wrangler.json):
 

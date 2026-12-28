@@ -5,7 +5,6 @@ export const PROFILE = {
   name: 'Mason Alcock',
   role: 'Data Entry Specialist',
   location: 'Florida',
-  skills: ['Python', 'SQL', 'React'], // Only shown on the link preview image.
   site: 'mlacae.com', // Only shown on the link preview image.
   about: `Hey there, I am Mason! I originally wanted to go into the culinary arts, but I found a love for coding in a game development class in high school.
 

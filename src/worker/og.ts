@@ -13,7 +13,6 @@ export async function ogCard(degree: string | null, photo: string | null) {
 	const rows = [
 		["Role", PROFILE.role],
 		["Degree", degree],
-		["Skills", PROFILE.skills.join(", ")],
 		["Site", PROFILE.site],
 	].filter(([, value]) => value);
 
